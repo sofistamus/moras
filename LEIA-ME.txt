@@ -1,0 +1,36 @@
+NM MORAS — SITE ATUALIZADO
+
+O QUE FOI ALTERADO NESTA VERSÃO
+- Nova logomarca (com "Cafeteria Artesanal") no cabeçalho e no rodapé.
+  Arquivo: assets/logo-moras.png
+  O fundo da logo é o mesmo rosa do site (#ffd5d8), então ela se funde ao
+  cabeçalho e ao rodapé sem aparecer "caixa" ao redor.
+- Favicon (ícone da aba do navegador) criado a partir do monograma NM + coração.
+- Carrossel com as duas novas imagens:
+  assets/carrossel-1.jpg  ("Feita com afeto, em cada detalhe!")
+  assets/carrossel-2.jpg  (logo no centro)
+  Como o texto e a logo já estão desenhados dentro das imagens, a frase
+  que ficava sobreposta no site foi removida, e o carrossel agora usa a
+  proporção 3:1 das imagens, para que nada seja cortado.
+- Paleta mantida: Rosa #ffd5d8 | Vinho #870021 | Creme #feeed6.
+
+COMO TROCAR AS DUAS IMAGENS DO CARROSSEL
+Abra script.js e procure "imagensCarrossel". Troque o caminho (src) e a
+descrição (alt) de cada imagem. Mantenha duas imagens na lista.
+Use imagens na proporção 3:1 (exemplo: 1500 x 500 px).
+
+COMO ALTERAR AS CORES
+Abra style.css e procure o começo do arquivo, na seção :root.
+Altere os valores de --rosa, --vinho e --creme.
+
+COMO TROCAR A LOGO
+Substitua assets/logo-moras.png por outro arquivo com o mesmo nome.
+Dica: se o fundo da nova logo não for exatamente #ffd5d8, use PNG com
+fundo transparente para ela se fundir ao cabeçalho.
+
+COMO EXECUTAR
+Mantenha index.html, style.css, script.js, config.js e a pasta assets juntos.
+Abra index.html no navegador.
+
+LEMBRETE
+Configure o número de WhatsApp da loja em config.js antes de testar a finalização do pedido.

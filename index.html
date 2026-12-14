@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#feeed6">
+  <meta name="description" content="NM Moras — cafeteria artesanal. Bolos, doces, tortas, cookies e bebidas.">
+  <title>NM Moras | Cafeteria Artesanal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Allura&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="NM Moras — início">
+      <img src="assets/logo-moras.png" alt="NM Moras — Cafeteria Artesanal" width="587" height="306">
+    </a>
+    <div class="header-main">
+      <form class="search" id="search-form" role="search">
+        <input id="search-input" type="search" placeholder="O que você está buscando hoje?" aria-label="Buscar produtos">
+        <button aria-label="Buscar" type="submit"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+      </form>
+      <nav class="main-nav" aria-label="Categorias">
+        <a href="#inicio" data-category="Todos">Home</a><span>·</span>
+        <a href="#produtos" data-category="Bolos">Bolos</a><span>·</span>
+        <a href="#produtos" data-category="Doces">Doces</a><span>·</span>
+        <a href="#produtos" data-category="Tortas">Tortas</a><span>·</span>
+        <a href="#produtos" data-category="Cookies">Cookies</a><span>·</span>
+        <a href="#produtos" data-category="Bebidas">Bebidas</a>
+      </nav>
+    </div>
+    <div class="header-actions">
+      <button class="icon-button cart-trigger" id="cart-open" aria-label="Abrir carrinho">
+        <svg viewBox="0 0 24 24"><path d="M2 3h2l2.3 12.1a2 2 0 0 0 2 1.6h9.9a2 2 0 0 0 1.9-1.4L22 8H5"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+      <button class="icon-button" id="profile-open" aria-label="Minha conta">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle class="icon-fill" cx="12" cy="9" r="3.2"/><path class="icon-fill" d="M5.5 19a6.5 6.5 0 0 1 13 0"/></svg>
+      </button>
+      <button class="icon-button menu-trigger" id="menu-open" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- CARROSSEL: duas imagens (assets/carrossel-1.jpg e assets/carrossel-2.jpg).
+         O texto "Feita com afeto" e a logo já fazem parte das próprias imagens.
+         Para trocar, altere a lista no começo da seção do carrossel em script.js. -->
+    <section class="hero" aria-label="Destaques da cafeteria">
+      <img id="hero-image" src="assets/carrossel-1.jpg" alt="Bolos, doces e bebidas artesanais — Feita com afeto, em cada detalhe!" width="1500" height="500">
+      <button class="hero-arrow prev" id="hero-prev" aria-label="Imagem anterior">‹</button>
+      <button class="hero-arrow next" id="hero-next" aria-label="Próxima imagem">›</button>
+      <div class="hero-dots" aria-hidden="true">
+        <span class="active" id="dot-1"></span>
+        <span id="dot-2"></span>
+      </div>
+    </section>
+
+    <section class="products-section" id="produtos">
+      <div class="section-heading">
+        <p class="eyebrow">Um carinho em cada pedaço</p>
+        <h1 id="section-title">Nossos mais vendidos</h1>
+        <p class="section-subtitle">Escolha seu favorito e deixe o seu dia mais gostoso.</p>
+      </div>
+      <div class="filter-row" id="filter-row">
+        <button class="filter-chip active" data-category="Todos">Todos</button>
+        <button class="filter-chip" data-category="Bolos">Bolos</button>
+        <button class="filter-chip" data-category="Doces">Doces</button>
+        <button class="filter-chip" data-category="Tortas">Tortas</button>
+        <button class="filter-chip" data-category="Cookies">Cookies</button>
+        <button class="filter-chip" data-category="Bebidas">Bebidas</button>
+      </div>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      <p class="empty-state hidden" id="empty-state">Não encontramos produtos com esse nome. Tente outra busca.</p>
+    </section>
+
+
+  <footer class="site-footer">
+    <img class="footer-logo" src="assets/logo-moras.png" alt="NM Moras — Cafeteria Artesanal" width="587" height="306">
+    <p class="footer-links"><a href="#" aria-label="WhatsApp da loja" id="footer-whatsapp">WhatsApp</a><span>·</span><a href="#" aria-label="Instagram da loja" id="footer-instagram">Instagram</a></p>
+    <small>© NM Moras — All Rights Reserved — 2026</small>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="side-panel" id="cart-panel" aria-label="Carrinho de compras" aria-hidden="true">
+    <div class="panel-header"><div><span class="eyebrow">Seu pedido</span><h2>Meu carrinho</h2></div><button class="close-button" data-close aria-label="Fechar">×</button></div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-empty" id="cart-empty"><span>♡</span><h3>Seu carrinho está vazio</h3><p>Que tal escolher algo delicioso?</p><button class="primary-button" id="continue-shopping">Ver produtos</button></div>
+    <div class="cart-summary hidden" id="cart-summary">
+      <div class="summary-line"><span>Subtotal</span><strong id="cart-subtotal">R$ 0,00</strong></div>
+      <p class="summary-note">Entrega e demais detalhes serão combinados pelo WhatsApp.</p>
+      <button class="primary-button full" id="checkout-button">Finalizar pedido <span>→</span></button>
+    </div>
+  </aside>
+
+  <section class="modal" id="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-title" aria-hidden="true">
+    <button class="close-button modal-close" data-close aria-label="Fechar">×</button>
+    <span class="modal-monogram">NM.</span>
+    <span class="eyebrow">Que bom ter você aqui!</span>
+    <h2 id="login-title">Identifique-se para continuar</h2>
+    <p>Informe seu nome e telefone para enviarmos seu pedido à nossa equipe.</p>
+    <form id="login-form" class="login-form">
+      <label for="customer-name">Seu nome</label>
+      <input id="customer-name" name="name" type="text" placeholder="Como podemos chamar você?" autocomplete="name" required maxlength="70">
+      <label for="customer-phone">Número de telefone</label>
+      <input id="customer-phone" name="phone" type="tel" placeholder="(00) 00000-0000" autocomplete="tel" required inputmode="tel">
+      <p class="form-error" id="login-error"></p>
+      <button class="primary-button full" type="submit">Continuar <span>→</span></button>
+    </form>
+    <small class="privacy-note">Seus dados serão usados para identificar este pedido.</small>
+  </section>
+
+  <section class="modal account-modal" id="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-title" aria-hidden="true">
+    <button class="close-button modal-close" data-close aria-label="Fechar">×</button>
+    <span class="modal-monogram">NM.</span><span class="eyebrow">Sua conta</span>
+    <h2 id="account-title">Olá!</h2><p id="account-description">Entre para continuar seu pedido.</p>
+    <button class="primary-button full" id="account-action">Entrar / atualizar dados</button>
+    <button class="text-button hidden" id="logout-button">Sair desta conta</button>
+  </section>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
