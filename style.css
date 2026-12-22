@@ -9,6 +9,27 @@
    As variáveis abaixo guardam as cores principais.
    Para mudar a paleta do site inteiro, altere os códigos aqui.
 */
+
+.menu { display: flex; flex-direction: column; }
+
+@media (min-width: 768px) {
+  .menu { flex-direction: row; }
+}
+
+.cards {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+}
+*, *::before, *::after { box-sizing: border-box; }
+
+img, video { max-width: 100%; height: auto; }
+
+.container {
+  width: min(100% - 2rem, 1200px);
+  margin-inline: auto;
+}
+
 :root {
     --rosa: #ffd5d8;       /* Rosa claro da identidade visual */
     --vinho: #870021;      /* Vinho: títulos, textos e botões */
